@@ -1,0 +1,107 @@
+/* Өнгө, фонтыг нэг газар тодорхойлно */
+:root {
+  --bg: #f5f3ef;
+  --card: #ffffff;
+  --text: #1f1d1a;
+  --muted: #6b665e;
+  --accent: #8a3b12;
+  --border: #e4dfd6;
+  --ok: #1f7a35;
+  --no: #a33a2b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  background: var(--accent);
+  color: #fff;
+  padding: 28px 24px;
+  text-align: center;
+}
+header h1 { margin: 0; font-size: 28px; }
+
+main { max-width: 1000px; margin: 0 auto; padding: 24px; }
+
+/* Хайлтын мөр */
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+.toolbar input[type="search"], .toolbar select {
+  font: inherit; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; background: #fff;
+}
+.toolbar input[type="search"] { flex: 1; min-width: 220px; }
+
+.status { color: var(--muted); font-size: 14px; }
+.status.error { color: var(--no); font-weight: 600; }
+
+/* Картуудын сүлжээ: дэлгэцийн өргөнөөс хамаарч багана нэмэгдэнэ */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  text-align: left;
+  display: flex;                 /* агуулгыг дээрээс нь эхлүүлж байрлуулна */
+  flex-direction: column;
+  justify-content: flex-start;
+  font: inherit;
+  color: inherit;
+}
+.card:hover, .card:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08); outline: none; }
+.card h2 { font-size: 17px; margin: 0 0 6px; }
+.card .author { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
+.tag { background: #f1ece4; padding: 3px 8px; border-radius: 999px; }
+
+
+/* Дэлгэрэнгүй цонх */
+dialog { border: 0; border-radius: 14px; padding: 24px; max-width: 420px; width: 90%; }
+dialog::backdrop { background: rgba(0, 0, 0, 0.4); }
+dialog h2 { margin-top: 0; }
+dialog table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 16px; }
+dialog td { padding: 6px 0; border-bottom: 1px solid var(--border); }
+dialog td:first-child { color: var(--muted); width: 45%; }
+.btn { font: inherit; background: var(--accent); color: #fff; border: 0; padding: 9px 18px; border-radius: 8px; cursor: pointer; }
+
+/* --- Номын хавтас --- */
+.cover {
+  width: 100%;
+  aspect-ratio: 2 / 3;            /* номын хавтасны харьцаа: өргөн 2, өндөр 3 */
+  object-fit: cover;              /* зургийг сунгалгүйгээр хайрцагт багтаана */
+  border-radius: 6px;
+  margin-bottom: 12px;
+  background: #e9e4db;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* Зураггүй номын автомат хавтас */
+.cover.generated {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 14px;
+  color: #fff;
+  background: linear-gradient(160deg, var(--cover), color-mix(in srgb, var(--cover) 60%, #000));
+  border-left: 8px solid rgba(0, 0, 0, 0.25);   /* номын нуруу мэт харагдана */
+  position: relative;
+}
+.cover.generated::after {           /* хавтасны дунд гоёлын зураас */
+  content: '';
+  position: absolute;
+  left: 14px; right: 14px; top: 50%;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+.cover-title { font-family: Georgia, 'Times New Roman', serif; font-size: 18px; font-weight: 700; line-height: 1.25; }
+.cover-author { font-size: 12px; opacity: 0.85; letter-spacing: 0.04em; }
+
+.detail-cover { width: 140px; margin: 0 auto 8px; }
+.detail-cover .cover-title { font-size: 14px; }

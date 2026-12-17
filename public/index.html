@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">                                              <!-- кирилл үсэг зөв харагдана -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- утсан дээр ч зөв харагдана -->
+  <title>Номын сан</title>
+  <link rel="stylesheet" href="style.css">                            <!-- загвар -->
+</head>
+<body>
+  <header>
+    <h1>📚 Номын сан</h1>
+  </header>
+
+  <main>
+    <!-- Хайлт ба шүүлтүүр -->
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Нэр эсвэл зохиолчоор хайх…">
+      <select id="genre">
+        <option value="">Бүх төрөл</option>                           <!-- бусад сонголтыг app.js нэмнэ -->
+      </select>
+    </div>
+
+    <p id="status" class="status">Ачаалж байна…</p>                   <!-- ачаалж байгаа / алдааны мессеж -->
+    <div id="books" class="grid"></div>                                <!-- номын картууд энд орно -->
+  </main>
+
+  <!-- Номын дэлгэрэнгүй цонх (картан дээр дарахад нээгдэнэ) -->
+  <dialog id="detail">
+    <div id="detailBody"></div>
+    <form method="dialog"><button class="btn">Хаах</button></form>    <!-- method="dialog" нь цонхыг хаана -->
+  </dialog>
+
+  <script src="app.js"></script>                                       <!-- өгөгдөл татаж харуулах код -->
+</body>
+</html>
